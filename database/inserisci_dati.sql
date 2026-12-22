@@ -1,6 +1,3 @@
--- =====================================================================
--- DATI DI PROVA INIZIALI
--- =====================================================================
 INSERT INTO utenti (id, nome, cognome, email, password, ruolo) VALUES
     (1, 'Giulia',  'Rossi',   'giulia.rossi@studenti.it',  'Password', 'studente'),
     (2, 'Marco',   'Bianchi',  'marco.bianchi@studenti.it', 'Password', 'studente'),
