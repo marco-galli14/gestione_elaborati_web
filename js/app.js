@@ -1,0 +1,33 @@
+import { router } from './router.js';
+import { auth, ripristinaSessione, logout } from './auth.js';
+
+try {
+    await ripristinaSessione();
+} catch (e) {
+    console.error(e);
+}
+
+const app = Vue.createApp({
+    /**TODO */
+    /*components: { Sidebar },*/
+    data() {
+        return {
+            auth,
+            errore: ''
+        };
+    },
+    methods: {
+        async esci() {
+            try {
+                await logout();
+                await this.$router.push('/');
+            } catch (e) {
+                console.error(e);
+                this.errore = e.message;
+            }
+            
+        }
+    }
+});
+app.use(router);
+app.mount('#app');
